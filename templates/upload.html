@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin - Upload Record{% endblock %}
+{% block content %}
+<h2>Upload a Vinyl Record</h2>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('upload_record', key=key) }}" enctype="multipart/form-data" class="mt-3">
+    <div class="mb-3">
+        <label for="photo" class="form-label">Photo of the record (front, back, or label)</label>
+        <input type="file" class="form-control" id="photo" name="photo" accept="image/*" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Upload & Extract Info</button>
+</form>
+<p class="text-muted mt-3">The photo will be analyzed by AI to extract artist, title, and track listing.</p>
+{% endblock %}

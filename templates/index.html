@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Bus Jukebox - Browse Records{% endblock %}
+{% block content %}
+<h2>Records</h2>
+{% if records %}
+<div class="row">
+    {% for record in records %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            {% if record.cover_photo %}
+            <img src="{{ url_for('static', filename=record.cover_photo) }}" class="card-img-top" alt="{{ record.title }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ record.title }}</h5>
+                <p class="card-text text-muted">{{ record.artist }}</p>
+                <a href="{{ url_for('view_record', record_id=record.id) }}" class="btn btn-primary btn-sm">View Tracks</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No records yet. Check back soon!</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin - Request Queue{% endblock %}
+{% block content %}
+<h2>Track Request Queue</h2>
+
+<h4 class="mt-4">Pending Requests</h4>
+{% if pending %}
+<table class="table">
+    <thead><tr><th>Track</th><th>Record</th><th>Requested</th><th></th></tr></thead>
+    <tbody>
+    {% for tr in pending %}
+        <tr>
+            <td>{{ tr.track.name }}</td>
+            <td>{{ tr.track.record.artist }} &mdash; {{ tr.track.record.title }}</td>
+            <td>{{ tr.requested_at.strftime('%H:%M') }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('mark_played', request_id=tr.id, key=key) }}" style="display:inline">
+                    <button class="btn btn-sm btn-outline-success">Mark Played</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No pending requests.</p>
+{% endif %}
+
+<h4 class="mt-4">Recently Played</h4>
+{% if played %}
+<ul class="list-group">
+    {% for tr in played %}
+    <li class="list-group-item d-flex justify-content-between">
+        <span>{{ tr.track.name }} &mdash; {{ tr.track.record.artist }}</span>
+        <small class="text-muted">{{ tr.requested_at.strftime('%H:%M') }}</small>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">Nothing played yet.</p>
+{% endif %}
+
+<a href="{{ url_for('upload_form', key=key) }}" class="btn btn-link mt-3">Upload another record</a>
+{% endblock %}
